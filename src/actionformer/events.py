@@ -66,7 +66,7 @@ class EventBus:
 
         self._pending_events.append(event)
 
-    def DispatchPending(self) -> None:
+    def DispatchPendingEvents(self) -> None:
         """Deliver the events that were queued when dispatch began.
 
         Events published by handlers are left queued for the next dispatch.

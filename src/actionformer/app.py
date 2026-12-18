@@ -1,17 +1,24 @@
 """Core application loop for ActionFormer."""
 
+# Module inits
 import asyncio
 import pygame
 
+# app inits
+from .events import EventBus
 
 class ActionFormerApp:
     """Create and run a basic ActionFormer game window."""
 
     def __init__(self, game_name: str = "ActionFormer Game", width: int = 800, height: int = 450) -> None:
-        """Set up the game window dimensions."""
+        """Init the app"""
+        # Set up the game window dimensions
         self.width = width
         self.height = height
         self.game_name = game_name
+
+        # Set up the game loop stuff
+        self.event_bus = EventBus()
 
     async def run(self) -> None:
         """Open the window and run until the player closes it."""
@@ -22,12 +29,17 @@ class ActionFormerApp:
         running = True
 
         while running:
+            # Check game end event
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
 
-            screen.fill((25, 25, 35))
-            pygame.display.flip()
+            # SYSTEM UPDATES
+            self.event_bus.DispatchPendingEvents()
+
+            # SCREEN UPDATES
+            screen.fill((25, 25, 35)) # clear previous frame with background colour
+            pygame.display.flip()     # show frame that was drawn
 
             # let browser process next frame
             await asyncio.sleep(0)
